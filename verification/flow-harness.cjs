@@ -79,9 +79,11 @@ check('Removed conflicting auto-fill and missing reference rules',()=>{
  assert(!s.includes('불완전하더라도'));
 });
 check('Excluded plugin and marketplace unchanged',()=>{
- assert.equal(git('diff',baseline,'--','plugins/pumui-daldal','.agents/plugins/marketplace.json').trim(),'');
- const files=git('ls-tree','-r','--name-only',baseline,'downloads').split('\n').filter(x=>x.includes('pumui'));
- assert(files.length); for(const f of files) assert.equal(git('diff',baseline,'--',f).trim(),'');
+ // Pin reviewed main after the pumui 0.1.11 release (b29d7ac), which postdates FLOW_AUDIT.
+ const excludedBaseline = '465a90d898ac250fbed5ee6d2407c8f6742b3907';
+ assert.equal(git('diff',excludedBaseline,'--','plugins/pumui-daldal','.agents/plugins/marketplace.json').trim(),'');
+ const files=git('ls-tree','-r','--name-only',excludedBaseline,'downloads').split('\n').filter(x=>x.includes('pumui'));
+ assert(files.length); for(const f of files) assert.equal(git('diff',excludedBaseline,'--',f).trim(),'');
 });
 check('Canva: original behavior retained with upload guidance added',()=>{
  const p='plugins/canva-game/skills/instructions/SKILL.md';
